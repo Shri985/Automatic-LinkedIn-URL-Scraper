@@ -15,7 +15,7 @@ def append_rows_to_csv(rows, filename=OUTPUT_CSV):
         for r in rows:
             writer.writerow(r)
 
-async def run(locations, username="shashank.shri985@gmail.com", password="Kinshu@0908"):
+async def run(locations, username="YOUR_EMAIL_ID", password="YOUR_PASSWORD"):
     loop = asyncio.get_event_loop()
     seen_pairs = set()
     # preload existing file to avoid duplicates across runs
@@ -44,7 +44,7 @@ async def run(locations, username="shashank.shri985@gmail.com", password="Kinshu
             await page.wait_for_load_state("networkidle")
 
         # navigate to alumni page
-        await page.goto("https://www.linkedin.com/school/lovely-professional-university/people/", timeout=60000)
+        await page.goto("INSTITUTION_URL", timeout=60000)
 
         # wait for some location-related control to appear (be forgiving with timeouts)
         try:
@@ -372,3 +372,4 @@ if __name__ == "__main__":
         "Ontario"
     ]
     asyncio.run(run(locations))
+
