@@ -4,8 +4,8 @@ import pandas as pd
 from playwright.async_api import async_playwright
 import time
 async def run(companies):
-    username = "shashank.shri985@gmail.com"
-    password = "Kinshu@0908"
+    username = "YOUR_EMAIL_ID"
+    password = "YOUR_PASSWORD"
 
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=False)
@@ -20,7 +20,7 @@ async def run(companies):
         await page.wait_for_selector("input[placeholder='Search']",timeout=30000)
         time.sleep(7)
         # 2. Directly go to Alumni page
-        await page.goto("https://www.linkedin.com/school/lovely-professional-university/people/")
+        await page.goto("INSTITUTION_URL")
         await page.wait_for_selector("button[aria-label='Add any company']")
         await page.wait_for_timeout(7000)
 
@@ -85,4 +85,5 @@ async def run(companies):
 
 if __name__ == "__main__":
     companies = ["Infiniti Retail Limited., A Tata Enterprises(Croma)"]  # add as many as you want
+
     asyncio.run(run(companies))
